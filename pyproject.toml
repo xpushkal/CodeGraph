@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codegraph"
+version = "1.0.0"
+description = "AI-powered architecture navigator for large monorepos"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "CodeGraph Team", email = "team@codegraph.dev"}]
+keywords = ["code-analysis", "rag", "llm", "monorepo", "architecture"]
+
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.5.0",
+    "celery>=5.3.0",
+    "redis>=5.0.0",
+    "asyncpg>=0.29.0",
+    "neo4j>=5.14.0",
+    "pymilvus>=2.3.0",
+    "elasticsearch>=8.11.0",
+    "torch>=2.1.0",
+    "transformers>=4.36.0",
+    "sentence-transformers>=2.2.2",
+    "tree-sitter>=0.20.0",
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "black>=23.11.0", "ruff>=0.1.6", "mypy>=1.7.0"]
+
+[project.scripts]
+codegraph = "codegraph.cli.main:app"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
